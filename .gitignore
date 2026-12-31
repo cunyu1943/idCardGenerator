@@ -1,0 +1,16 @@
+# 依赖
+node_modules/
+
+# 日志与本地文件
+*.log
+*.local
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 说明：dist/ 为已构建好的静态产物，保留在仓库中以便直接部署到 GitHub Pages，
+# 因此不加入 .gitignore。每次修改源码后请重新执行 pnpm build 更新。

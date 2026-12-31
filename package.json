@@ -1,0 +1,21 @@
+{
+  "name": "id-card-generator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "纯前端身份证测试图片生成器（仅供测试演示，非真实证件）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "naive-ui": "^2.41.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.0"
+  }
+}

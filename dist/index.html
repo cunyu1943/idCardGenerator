@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="纯前端身份证测试图片生成器：在浏览器本地生成符合编码规则的测试用身份证正反面图片，支持自定义样式、尺寸、字体、背景与批量导出。仅供测试演示，不涉及真实个人信息。"
+    />
+    <meta name="theme-color" content="#f2f5fa" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>身份证测试图片生成器 · 仅供测试演示</title>
+    <script>
+      // 首屏渲染前同步主题，避免明亮 / 黑暗模式切换时出现闪烁（与 src/composables/useThemeMode.js 保持一致）
+      ;(function () {
+        try {
+          var key = 'idcardgen-theme-mode'
+          var mode = localStorage.getItem(key) || 'auto'
+          var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null
+          var dark = mode === 'dark' || (mode === 'auto' && media && media.matches)
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0d1320' : '#f2f5fa')
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-HqVxVbqa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DlyFnv4_.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
