@@ -1,20 +1,27 @@
 /* ==========================================================================
    主题变量：明亮模式（默认）
+   主题色：Vue 官方绿 #42b883
+   - --primary：品牌基准色（#42b883），用于 logo、装饰条、圆点等非文字元素
+   - --primary-strong：文字 / 边框 / 焦点专用的加深色，保证浅色背景上的对比度 ≥ 4.5:1
    ========================================================================== */
 :root {
-  --bg: #f2f5fa;
+  --bg: #f2f6f3;
   --panel: #ffffff;
-  --panel-soft: #fafbfe;
-  --surface: #f8fafd;
-  --surface-2: #f5f7fb;
-  --chip-bg: #eef2f9;
-  --border: #e4e9f1;
-  --border-strong: #d5dce8;
-  --text: #1c2534;
-  --text-soft: #48546a;
-  --muted: #7b8698;
-  --primary: #2f6fed;
-  --primary-soft: #eef4ff;
+  --panel-soft: #f7faf8;
+  --surface: #f5f9f6;
+  --surface-2: #eff5f1;
+  --chip-bg: #e8f1ec;
+  --border: #dfe9e3;
+  --border-strong: #cbdad1;
+  --text: #1a2620;
+  --text-soft: #43544b;
+  --muted: #62736a;
+  --primary: #42b883;
+  --primary-strong: #217653;
+  --primary-hover: #258257;
+  --primary-pressed: #1a5f42;
+  --primary-soft: #e6f6ee;
+  --primary-ring: rgba(66, 184, 131, 0.26);
 
   --ok-bg: #eefaf3;
   --ok-border: #c8eeda;
@@ -33,24 +40,26 @@
 
   --issue-warning: #a8660a;
   --issue-info: #5a6b85;
-  --code-bg: #eef2f9;
-  --code-text: #2c4a7c;
+  --code-bg: #e7f3ec;
+  --code-text: #1c6647;
 
-  --seg-bg: #eef2f8;
+  --seg-bg: #edf4f0;
   --seg-active: #ffffff;
-  --seg-shadow: 0 2px 8px rgba(30, 60, 120, 0.14);
-  --thumb-bg: #eef2f8;
-  --batch-item-bg: #fbfcfe;
-  --hover-border: #b9cdf7;
-  --avatar-bg: #e8eef7;
+  --seg-shadow: 0 2px 8px rgba(20, 60, 44, 0.12);
+  --thumb-bg: #edf4f0;
+  --batch-item-bg: #f9fcfa;
+  --hover-border: #93d9bb;
+  --avatar-bg: #e1efe7;
 
-  --shadow-panel: 0 10px 34px rgba(28, 52, 96, 0.07), 0 1px 2px rgba(28, 52, 96, 0.04);
-  --shadow-item: 0 6px 16px rgba(40, 80, 160, 0.08);
-  --shadow-thumb: 0 2px 8px rgba(30, 50, 90, 0.1);
-  --shadow-control: 0 6px 14px rgba(40, 80, 160, 0.1);
-  --card-filter: drop-shadow(0 10px 22px rgba(25, 48, 92, 0.16));
-  --page-glow-1: #e2ecff;
-  --page-glow-2: #e3f5ef;
+  --shadow-panel: 0 10px 34px rgba(16, 56, 40, 0.07), 0 1px 2px rgba(16, 56, 40, 0.04);
+  --shadow-item: 0 6px 16px rgba(24, 90, 62, 0.09);
+  --shadow-thumb: 0 2px 8px rgba(16, 56, 40, 0.1);
+  --shadow-control: 0 6px 14px rgba(24, 90, 62, 0.12);
+  --card-filter: drop-shadow(0 10px 22px rgba(16, 56, 40, 0.16));
+  --page-glow-1: #d8f3e5;
+  --page-glow-2: #dff1ee;
+  --scrollbar-thumb: rgba(98, 115, 106, 0.36);
+  --scrollbar-thumb-hover: rgba(98, 115, 106, 0.6);
 
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -60,57 +69,67 @@
 
 /* ==========================================================================
    主题变量：黑暗模式（由 <html data-theme="dark"> 启用）
+   中性炭灰底色参考 Vue 官方文档的深色配色（#1b1b1f / #202127 / #2e2e32），
+   绿色只作为品牌点缀，不铺满背景；
+   深色背景上 #42b883 本身的对比度已达 6.87:1，可直接作为文字 / 填充色；
+   文字与激活态使用更亮的薄荷绿 --primary-strong（#5fd3a0）以获得更高可读性
    ========================================================================== */
 :root[data-theme='dark'] {
-  --bg: #0d1320;
-  --panel: #151d2c;
-  --panel-soft: #182233;
-  --surface: #182233;
-  --surface-2: #1a2436;
-  --chip-bg: #1f2b40;
-  --border: #253149;
-  --border-strong: #33425e;
-  --text: #e7edf7;
-  --text-soft: #b7c4d9;
-  --muted: #8493ab;
-  --primary: #5b8ff8;
-  --primary-soft: #1b2c4d;
+  --bg: #1b1b1f;
+  --panel: #202127;
+  --panel-soft: #1a1a1e;
+  --surface: #1a1b1f;
+  --surface-2: #17181c;
+  --chip-bg: #2c2d34;
+  --border: #2e2e32;
+  --border-strong: #3c3f44;
+  --text: #dfdfd6;
+  --text-soft: #b6b6bd;
+  --muted: #98989f;
+  --primary: #42b883;
+  --primary-strong: #5fd3a0;
+  --primary-hover: #5fd3a0;
+  --primary-pressed: #33a06f;
+  --primary-soft: rgba(66, 184, 131, 0.16);
+  --primary-ring: rgba(66, 184, 131, 0.35);
 
-  --ok-bg: #10291f;
-  --ok-border: #1e4a36;
+  --ok-bg: #15281f;
+  --ok-border: #244737;
   --ok-text: #6fdc9f;
-  --err-bg: #2c1620;
-  --err-border: #5b2735;
+  --err-bg: #2c161d;
+  --err-border: #582733;
   --err-text: #ff9fb0;
   --warn-dot: #f0a020;
   --warn-text: #f3c27a;
-  --warn-border: #5a4420;
-  --warn-bg: #2a2113;
-  --notice-bg-1: #241d12;
-  --notice-bg-2: #1b1c18;
-  --notice-border: #4a3b1f;
+  --warn-border: #56421f;
+  --warn-bg: #272013;
+  --notice-bg-1: #231c12;
+  --notice-bg-2: #1c1c1b;
+  --notice-border: #46381d;
   --notice-text: #e4c08a;
 
   --issue-warning: #f0b567;
   --issue-info: #9fb0ca;
-  --code-bg: #1e2b44;
-  --code-text: #a9c4ff;
+  --code-bg: rgba(101, 117, 133, 0.18);
+  --code-text: #8fe3bb;
 
-  --seg-bg: #1c2638;
-  --seg-active: #26344e;
-  --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
-  --thumb-bg: #1b2639;
-  --batch-item-bg: #172132;
-  --hover-border: #3d5b93;
-  --avatar-bg: #22304a;
+  --seg-bg: #17181c;
+  --seg-active: #2a2b33;
+  --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --thumb-bg: #1a1b1f;
+  --batch-item-bg: #1d1e23;
+  --hover-border: #42b883;
+  --avatar-bg: #2a2b32;
 
-  --shadow-panel: 0 12px 34px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-item: 0 6px 16px rgba(0, 0, 0, 0.28);
-  --shadow-thumb: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-control: 0 6px 14px rgba(0, 0, 0, 0.3);
-  --card-filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
-  --page-glow-1: #16233f;
-  --page-glow-2: #102a2a;
+  --shadow-panel: 0 12px 34px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.34);
+  --shadow-item: 0 6px 16px rgba(0, 0, 0, 0.34);
+  --shadow-thumb: 0 2px 8px rgba(0, 0, 0, 0.42);
+  --shadow-control: 0 6px 14px rgba(0, 0, 0, 0.36);
+  --card-filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+  --page-glow-1: #23242b;
+  --page-glow-2: #202128;
+  --scrollbar-thumb: rgba(152, 152, 159, 0.3);
+  --scrollbar-thumb-hover: rgba(152, 152, 159, 0.55);
 
   color-scheme: dark;
 }
@@ -120,6 +139,36 @@
    ========================================================================== */
 * {
   box-sizing: border-box;
+}
+
+/* Firefox 等不支持 ::-webkit-scrollbar 的浏览器使用标准细滚动条 */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
 }
 
 html {
@@ -140,8 +189,8 @@ body {
   font-size: 14px;
   line-height: 1.55;
   background:
-    radial-gradient(1100px 520px at 88% -8%, var(--page-glow-1) 0%, rgba(226, 236, 255, 0) 62%),
-    radial-gradient(900px 480px at -8% 8%, var(--page-glow-2) 0%, rgba(227, 245, 239, 0) 58%),
+    radial-gradient(1100px 520px at 88% -8%, var(--page-glow-1) 0%, transparent 62%),
+    radial-gradient(900px 480px at -8% 8%, var(--page-glow-2) 0%, transparent 58%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -173,7 +222,7 @@ a {
 .side-segmented button:focus-visible,
 .footer-links a:focus-visible,
 .rules-details summary:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--primary-strong);
   outline-offset: 2px;
 }
 
@@ -210,8 +259,8 @@ a {
   flex: none;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #3a7bf5 0%, #2f6fed 55%, #1f57cc 100%);
-  box-shadow: 0 8px 18px rgba(47, 111, 237, 0.32);
+  background: linear-gradient(140deg, #57d09e 0%, #42b883 55%, #2f9e71 100%);
+  box-shadow: 0 8px 18px rgba(66, 184, 131, 0.34);
 }
 
 .brand-mark svg {
@@ -295,7 +344,7 @@ a {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(28, 52, 96, 0.05);
+  box-shadow: 0 1px 2px rgba(16, 56, 40, 0.06);
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -333,7 +382,7 @@ a {
   background: var(--panel);
   color: var(--text-soft);
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(28, 52, 96, 0.05);
+  box-shadow: 0 1px 2px rgba(16, 56, 40, 0.06);
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -432,7 +481,7 @@ a {
   width: 4px;
   height: 15px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #4a86f5, var(--primary));
+  background: linear-gradient(180deg, #66d3a4, var(--primary));
   flex: none;
 }
 
@@ -701,7 +750,7 @@ a {
 
 .rules-details summary::before {
   content: '▸';
-  color: var(--primary);
+  color: var(--primary-strong);
   font-size: 12px;
   transition: transform 0.15s ease;
 }
@@ -752,8 +801,8 @@ a {
 }
 
 .theme-item.active {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.16);
+  border-color: var(--primary-strong);
+  box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 .theme-swatch {
@@ -780,7 +829,7 @@ a {
 }
 
 .theme-item.active .theme-name {
-  color: var(--primary);
+  color: var(--primary-strong);
 }
 
 .color-grid {
@@ -914,8 +963,17 @@ a {
   margin-bottom: 12px;
 }
 
-.batch-toolbar .count-select {
-  width: 108px;
+.batch-toolbar .count-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.batch-toolbar .count-inline .count-input {
+  width: 74px;
+  flex: 0 1 74px;
+  min-width: 58px;
 }
 
 .batch-meta {
@@ -1087,7 +1145,7 @@ a {
 
 .side-segmented button.active {
   background: var(--seg-active);
-  color: var(--primary);
+  color: var(--primary-strong);
   box-shadow: var(--seg-shadow);
 }
 
@@ -1121,7 +1179,7 @@ a {
 }
 
 .preview-badge.back::before {
-  background: #18a058;
+  background: #d99b2b;
 }
 
 .card-canvas {
@@ -1170,7 +1228,7 @@ a {
 }
 
 .footer-links a {
-  color: var(--primary);
+  color: var(--primary-strong);
   text-decoration: none;
   font-weight: 600;
 }
@@ -1367,9 +1425,13 @@ a {
     padding: 12px;
   }
 
-  .batch-toolbar .count-select {
-    width: 100%;
+  .batch-toolbar .count-inline {
     flex: 1 1 100%;
+  }
+
+  .batch-toolbar .count-inline .count-input {
+    width: 100%;
+    flex: 1 1 auto;
   }
 
   .batch-toolbar .age-range-inline {

@@ -7,7 +7,7 @@
       name="description"
       content="纯前端身份证测试图片生成器：在浏览器本地生成符合编码规则的测试用身份证正反面图片，支持自定义样式、尺寸、字体、背景与批量导出。仅供测试演示，不涉及真实个人信息。"
     />
-    <meta name="theme-color" content="#f2f5fa" />
+    <meta name="theme-color" content="#f2f6f3" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>身份证测试图片生成器 · 仅供测试演示</title>
@@ -22,7 +22,7 @@
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
           var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', dark ? '#0d1320' : '#f2f5fa')
+          if (meta) meta.setAttribute('content', dark ? '#1b1b1f' : '#f2f6f3')
         } catch (e) {
           document.documentElement.dataset.theme = 'light'
         }

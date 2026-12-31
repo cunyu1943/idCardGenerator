@@ -10,7 +10,7 @@ export const THEME_MODES = [
 ]
 
 const VALID_MODES = THEME_MODES.map((m) => m.value)
-const THEME_META_COLORS = { light: '#f2f5fa', dark: '#0d1320' }
+const THEME_META_COLORS = { light: '#f2f6f3', dark: '#1b1b1f' }
 
 function readStoredMode() {
   try {

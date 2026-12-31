@@ -229,7 +229,7 @@ import BatchPanel from './BatchPanel.vue'
 import CardPreview from './CardPreview.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import { siteConfig } from '../config/site.js'
-import { createDefaultStyle } from '../constants/options.js'
+import { createDefaultStyle, DEFAULT_BATCH_COUNT, MAX_BATCH_COUNT } from '../constants/options.js'
 import { CARD_H, CARD_W } from '../utils/render.js'
 import { generateRandomRecord, normalizeAgeRange, validateForm } from '../utils/generator.js'
 import { exportBatchZip, exportSideImage } from '../utils/exporter.js'
@@ -254,7 +254,7 @@ const activeSideMobile = ref('front')
 const formEpoch = ref(0)
 
 const batchItems = ref([])
-const batchCount = ref(12)
+const batchCount = ref(DEFAULT_BATCH_COUNT)
 const exporting = ref('') // '' | 'front' | 'back' | 'both'
 const batchExporting = ref(false)
 const batchProgress = ref(null)
@@ -390,12 +390,20 @@ async function exportBoth() {
 
 /* ------------------------------- 批量操作 ------------------------------- */
 
+/** 把批量人数夹取到 1 ~ MAX_BATCH_COUNT，空值或非法值回退为默认值 */
+function normalizeBatchCount(value) {
+  const n = Math.round(Number(value))
+  if (!Number.isFinite(n)) return DEFAULT_BATCH_COUNT
+  return Math.min(MAX_BATCH_COUNT, Math.max(1, n))
+}
+
 function onBatchCountChange(v) {
-  batchCount.value = v
+  batchCount.value = v == null || !Number.isFinite(Number(v)) ? null : normalizeBatchCount(v)
 }
 
 function generateBatch() {
-  const count = batchCount.value
+  const count = normalizeBatchCount(batchCount.value)
+  batchCount.value = count
   const range = resolveAgeRange()
   const map = new Map()
   let guard = 0
@@ -408,8 +416,8 @@ function generateBatch() {
   notify(
     'success',
     range
-      ? `已生成 ${batchItems.value.length} 条随机批量数据（${range.min}~${range.max} 岁）`
-      : `已生成 ${batchItems.value.length} 条随机批量数据`
+      ? `已生成 ${batchItems.value.length} 人（${batchItems.value.length * 2} 张）随机批量数据（${range.min}~${range.max} 岁）`
+      : `已生成 ${batchItems.value.length} 人（${batchItems.value.length * 2} 张）随机批量数据`
   )
 }
 

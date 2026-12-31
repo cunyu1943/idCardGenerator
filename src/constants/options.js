@@ -133,12 +133,9 @@ export const EXPORT_SCALES = [
   { label: '4x 超清+（3424×2160）', value: 4 },
 ]
 
-/** 批量生成数量选项 */
-export const BATCH_SIZES = [
-  { label: '6 人', value: 6 },
-  { label: '12 人', value: 12 },
-  { label: '24 人', value: 24 },
-]
+/** 批量生成数量：默认 5 人，单次最多 50 人 */
+export const DEFAULT_BATCH_COUNT = 5
+export const MAX_BATCH_COUNT = 50
 
 /** 默认样式配置 */
 export function createDefaultStyle() {

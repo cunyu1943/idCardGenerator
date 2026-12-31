@@ -1,16 +1,26 @@
 <template>
   <div class="batch-panel">
     <p class="field-hint" style="margin: 0 0 12px">
-      一键生成一批符合编码规则的测试数据：姓名、性别、民族、地区、年龄随机组合，身份证号校验位与有效期限自动配套。
+      一键生成一批符合编码规则的测试数据：姓名、性别、民族、地区、年龄随机组合，身份证号校验位与有效期限自动配套。默认 5 人，可自定义人数，单次最多 50 人。
     </p>
 
     <div class="batch-toolbar">
-      <n-select
-        class="count-select"
-        :value="count"
-        :options="BATCH_SIZES"
-        @update:value="(v) => emit('update:count', v)"
-      />
+      <div class="count-inline">
+        <span class="age-range-label">生成</span>
+        <n-input-number
+          class="count-input"
+          :value="count"
+          :min="1"
+          :max="MAX_BATCH_COUNT"
+          :precision="0"
+          :show-button="false"
+          size="small"
+          placeholder="人数"
+          aria-label="批量随机生成人数（1~50）"
+          @update:value="(v) => emit('update:count', v)"
+        />
+        <span class="age-range-unit">人</span>
+      </div>
       <div class="age-range-inline">
         <span class="age-range-label">年龄</span>
         <n-input-number
@@ -94,9 +104,9 @@
 </template>
 
 <script setup>
-import { NButton, NEmpty, NInputNumber, NSelect, NTag } from 'naive-ui'
+import { NButton, NEmpty, NInputNumber, NTag } from 'naive-ui'
 import CardPreview from './CardPreview.vue'
-import { BATCH_SIZES } from '../constants/options.js'
+import { MAX_BATCH_COUNT } from '../constants/options.js'
 import { formatDotDate } from '../utils/date.js'
 import { maxAgeLimit } from '../utils/generator.js'
 import { parseIdNumber } from '../utils/idcard.js'
